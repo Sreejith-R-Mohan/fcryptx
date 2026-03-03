@@ -5,8 +5,7 @@ import os
 
 
 class Aes:
-    def __init__(self, data, key, bit_len):
-        self.data = data
+    def __init__(self, key, bit_len):
         self.key = key
         self.bit_len = bit_len
 
@@ -26,14 +25,14 @@ class Aes:
 
 
     #  encryption using salt + nonce
-    def encrypt(self):
+    def encrypt(self, fdata):
         salt = os.urandom(16)
         nonce = os.urandom(12)
         key = self.convert_key_bits(salt)
 
         aesgcm = AESGCM(key)
         
-        data = self.data.encode()
+        data = fdata.encode()
         # We are embedding salt + nonce in the string, so that it can be split during decryption
         return salt+nonce+aesgcm.encrypt(nonce,data, None)
     

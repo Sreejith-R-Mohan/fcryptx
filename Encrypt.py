@@ -1,6 +1,5 @@
 from lib.Arguments import Arguments
 from algorithms.Aes import Aes
-from algorithms.Des import Des
 from algorithms.Rsa import Rsa
 
 
@@ -12,7 +11,7 @@ Arguments(sys.argv)
 
 
 def help():
-    print("Usage: fcrypt--algorithm <algorithm> --key <my_secretkey> --file <path> --out_file<path>")
+    print("Usage: fcrypt --algorithm <algorithm> --key <my_secretkey> --file <path> --out_file<path>")
 
 
 class Encrypt:
@@ -22,7 +21,7 @@ class Encrypt:
 
     data = 'Hello world'
     key = 'mysecretkey'
-    a = Aes(data, key, 128)
+    a = Aes( key, 128)
     # print(a.encrypt())
 
-    print(a.decrypt(a.encrypt()))
+    print(a.decrypt(a.encrypt(data)))
