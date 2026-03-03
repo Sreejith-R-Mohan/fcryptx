@@ -1,0 +1,2 @@
+class Des:
+    pass
