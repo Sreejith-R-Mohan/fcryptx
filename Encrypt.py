@@ -23,6 +23,6 @@ class Encrypt:
     data = 'Hello world'
     key = 'mysecretkey'
     a = Aes(data, key, 128)
-    print(a.encrypt())
+    # print(a.encrypt())
 
     print(a.decrypt(a.encrypt()))

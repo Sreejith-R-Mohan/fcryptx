@@ -16,7 +16,7 @@ class Aes:
     def convert_key_bits(self,salt: bytes):
         kdf = Scrypt(
             salt=salt,
-            length=32,
+            length=self.bit_len//8, # Generate key based on the bit size(128,192,256)
             n=2**14,
             r=8,
             p=1
@@ -34,16 +34,21 @@ class Aes:
         aesgcm = AESGCM(key)
         
         data = self.data.encode()
-
+        # We are embedding salt + nonce in the string, so that it can be split during decryption
         return salt+nonce+aesgcm.encrypt(nonce,data, None)
     
 
 
 
-
+    # decryption function
     def decrypt(self, encrypted_text):
-        key = self.convert_key_bits()
-        nonce = encrypted_text[:12]
-        enc_text = encrypted_text[12:]
+        # Spliting the bytes using slicing operator
+        salt = encrypted_text[:16]
+        nonce = encrypted_text[16:28]
+        enc_text = encrypted_text[28:]
+
+        key = self.convert_key_bits(salt)
+
         aesgcm = AESGCM(key)
-        return aesgcm.decrypt(nonce,enc_text, None)
+
+        return aesgcm.decrypt(nonce, enc_text, None)
