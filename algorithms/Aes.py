@@ -5,17 +5,15 @@ import os
 
 
 class Aes:
-    def __init__(self, key, bit_len):
+    def __init__(self, key):
         self.key = key
-        self.bit_len = bit_len
-
     
 
     # Will generate key based on the master key
-    def convert_key_bits(self,salt: bytes):
+    def convert_key_bits(self,salt: bytes,bit_len):
         kdf = Scrypt(
             salt=salt,
-            length=self.bit_len//8, # Generate key based on the bit size(128,192,256)
+            length=bit_len//8, # Generate key based on the bit size(128,192,256)
             n=2**14,
             r=8,
             p=1
@@ -25,10 +23,10 @@ class Aes:
 
 
     #  encryption using salt + nonce
-    def encrypt(self, fdata):
+    def encrypt(self, fdata, bit_len):
         salt = os.urandom(16)
         nonce = os.urandom(12)
-        key = self.convert_key_bits(salt)
+        key = self.convert_key_bits(salt, bit_len)
 
         aesgcm = AESGCM(key)
         
@@ -40,13 +38,13 @@ class Aes:
 
 
     # decryption function
-    def decrypt(self, encrypted_text):
+    def decrypt(self, encrypted_text, bit_len):
         # Spliting the bytes using slicing operator
         salt = encrypted_text[:16]
         nonce = encrypted_text[16:28]
         enc_text = encrypted_text[28:]
 
-        key = self.convert_key_bits(salt)
+        key = self.convert_key_bits(salt, bit_len)
 
         aesgcm = AESGCM(key)
 

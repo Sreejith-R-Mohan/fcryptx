@@ -5,9 +5,6 @@ class Arguments:
         self.optionValues = {}
         self.args = args
 
-
-        print(args)
-
         for arg in args:
             if '-' in arg:
                 if '=' in arg:
@@ -19,8 +16,6 @@ class Arguments:
             else:
                 self.command.append(arg)
             
-        print(self.command)
-
 
     def hasOption(self,option):
         return option in self.options
