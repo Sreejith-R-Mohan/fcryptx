@@ -1,0 +1,14 @@
+LICENSE
+README.md
+pyproject.toml
+requirements.txt
+fcrypt/fcrypt.py
+fcrypt.egg-info/PKG-INFO
+fcrypt.egg-info/SOURCES.txt
+fcrypt.egg-info/dependency_links.txt
+fcrypt.egg-info/requires.txt
+fcrypt.egg-info/top_level.txt
+fcrypt/algorithms/Aes.py
+fcrypt/algorithms/__init__.py
+fcrypt/lib/Arguments.py
+fcrypt/lib/__init__.py

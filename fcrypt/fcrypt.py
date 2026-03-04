@@ -85,7 +85,7 @@ class fcrypt:
             with open(file, 'r') as fp:
                 data = fp.read()
             aes = Aes(secret_key)
-            encrypted_data = aes.encrypt(data,bit_length)
+            decrypted_data = aes.decrypt(data,bit_length)
 
             output_folder = arg.getOptionValue('--out') if arg.hasOption('--out') else '.'
     
@@ -97,7 +97,7 @@ class fcrypt:
 
 
             with open(output_file,'wb') as fp:
-                fp.write(encrypted_data)
+                fp.write(decrypted_data)
         else:
             raise ValueError("Specify --e for encryption or --d for decryption")
         

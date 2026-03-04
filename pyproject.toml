@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fcrypt"
+version = "0.0.1"
+description = "A lightweight AES encryption and decryption utility that can be used both as a command-line tool and as a Python package."
+authors=[
+    {'name'= 'Sreejith', email="sreejitharee123@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+# 1. Tell setuptools that dependencies will be defined dynamically
+dynamic = ["dependencies"]
+
+
+# 2. Point to the requirements file
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+
+[project.scripts]
+fcrypt = 
+
+
+[project.urls]
+Repository = "https://github.com/Sreejith-R-Mohan/fcrypt"
