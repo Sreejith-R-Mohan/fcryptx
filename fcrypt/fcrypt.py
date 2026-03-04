@@ -116,7 +116,7 @@ class fcrypt:
 
             
 
-if __name__ == "__main__":
+def main():
     try:
         if len(sys.argv) <= 3:
             fcrypt.help()
