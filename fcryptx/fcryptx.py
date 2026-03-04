@@ -18,7 +18,7 @@ class fcryptx:
 
     @staticmethod
     def help():
-        print("Usage: fcrypt [--e|--d] --algorithm=<algorithm> --key=<my_secretkey> --file=<path> [--out=<path>]")
+        print("Usage: fcryptx [--e|--d] --algorithm=<algorithm> --key=<my_secretkey> --file=<path> [--out=<path>]")
 
     def run(self):
         arg = self.args
@@ -29,11 +29,11 @@ class fcryptx:
         for raw in sys.argv[1:]:
             option = raw.split('=')[0]
             if option not in allowed_options:
-                fcrypt.help()
+                fcryptx.help()
                 raise ValueError(f"Unknown argument: {option}")
 
         if not arg.hasOption('--file'):
-            fcrypt.help()
+            fcryptx.help()
             raise ValueError("File name should not be empty")
         
         file = Path(arg.getOptionValue('--file'))
@@ -43,11 +43,11 @@ class fcryptx:
             raise FileNotFoundError("File does not exist")
 
         if not arg.hasOption('--key'):
-            fcrypt.help()
+            fcryptx.help()
             raise ValueError("Enter the key value")
 
         if not arg.hasOption('--algorithm'):
-            fcrypt.help()
+            fcryptx.help()
             raise ValueError("Enter a valid AES algorithm")
         
 
@@ -119,10 +119,10 @@ class fcryptx:
 def main():
     try:
         if len(sys.argv) <= 3:
-            fcrypt.help()
+            fcryptx.help()
             sys.exit(1)   
 
-        fcrypt.cli_args().run()
+        fcryptx.cli_args().run()
 
     except Exception as e:
         print(f"Error: {e}")
