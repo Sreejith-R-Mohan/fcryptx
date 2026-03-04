@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 
-class fcrypt:
+class fcryptx:
     def __init__(self,args: Arguments):
         self.args = args
 

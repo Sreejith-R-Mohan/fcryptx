@@ -3,8 +3,8 @@ requires = ["setuptools>=61", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "fcrypt"
-version = "0.0.2"
+name = "fcryptx"
+version = "0.0.1"
 description = "A lightweight AES encryption and decryption utility that can be used both as a command-line tool and as a Python package."
 authors=[
     {'name'= 'Sreejith', email="sreejitharee123@gmail.com"}
@@ -22,7 +22,7 @@ dependencies = {file = ["requirements.txt"]}
 
 
 [project.scripts]
-fcrypt = "fcrypt.fcrypt:main"
+fcrypt = "fcryptx.fcryptx:main"
 
 [project.urls]
-Repository = "https://github.com/Sreejith-R-Mohan/fcrypt"
+Repository = "https://github.com/Sreejith-R-Mohan/fcryptx"
