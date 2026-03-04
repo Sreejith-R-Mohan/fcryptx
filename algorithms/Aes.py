@@ -1,5 +1,3 @@
-#! /usr/bin/python3
-
 # Import statements
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.scrypt import Scrypt
