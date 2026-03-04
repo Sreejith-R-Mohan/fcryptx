@@ -1,7 +1,7 @@
 #! /usr/bin/python3
 
-from lib.Arguments import Arguments
-from algorithms.Aes import Aes
+from .lib.Arguments import Arguments
+from .algorithms.Aes import Aes
 import sys
 from pathlib import Path
 
