@@ -22,8 +22,7 @@ dependencies = {file = ["requirements.txt"]}
 
 
 [project.scripts]
-fcrypt = 
-
+fcrypt = "fcrypt.fcrypt:main"
 
 [project.urls]
 Repository = "https://github.com/Sreejith-R-Mohan/fcrypt"
