@@ -72,7 +72,7 @@ Examples:
                 fcryptx.help()
                 raise ValueError(f"Unknown argument: {option}")
 
-        if not arg.hasOption('--file'):
+        if not arg.hasOption('--file') or arg.getOptionValue('--file') is None:
             fcryptx.help()
             raise ValueError("File name should not be empty")
         
@@ -82,11 +82,11 @@ Examples:
         if not file.exists():
             raise FileNotFoundError("File does not exist")
 
-        if not arg.hasOption('--key'):
+        if not arg.hasOption('--key') or arg.getOptionValue('--key') is None:
             fcryptx.help()
             raise ValueError("Enter the key value")
 
-        if not arg.hasOption('--algorithm'):
+        if not arg.hasOption('--algorithm') or arg.getOptionValue('--algorithm') is None:
             fcryptx.help()
             raise ValueError("Enter a valid AES algorithm")
         
@@ -99,7 +99,7 @@ Examples:
         if arg.hasOption('-e') and arg.hasOption('-d'):
             raise ValueError("Cannot use -e and -d together")
 
-        if (arg.hasOption('--e')):
+        if (arg.hasOption('-e')):
             # encryption
             data = None
             with open(file, 'r') as fp:
