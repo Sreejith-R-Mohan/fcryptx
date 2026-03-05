@@ -22,14 +22,14 @@ class fcryptx:
 fcryptx - File encryption CLI tool
 
 Usage:
-  fcryptx [--e | --d] --algorithm=AES-<128|192|256> --key=<secret_key> --file=<path> [--out=<path>]
+  fcryptx [-e|-d] --algorithm=AES-<128|192|256> --key=<secret_key> --file=<path> [--out=<path>]
 
 Description:
   Encrypt or decrypt files using the AES encryption algorithm.
 
 Options:
-  --e                         Encrypt the input file
-  --d                         Decrypt the input file
+  -e                          Encrypt the input file
+  -d                          Decrypt the input file
 
   --algorithm=AES-<size>      Encryption algorithm
                               Supported values:
@@ -48,15 +48,15 @@ Options:
 
 Examples:
   Encrypt a file:
-    fcryptx --e --algorithm=AES-256 --key=mysecretkey --file=data.txt
+    fcryptx -e --algorithm=AES-256 --key=mysecretkey --file=data.txt
 
   Decrypt a file:
-    fcryptx --d --algorithm=AES-256 --key=mysecretkey --file=data.enc
+    fcryptx -d --algorithm=AES-256 --key=mysecretkey --file=data.enc
 
   Encrypt with custom output:
-    fcryptx --e --algorithm=AES-128 --key=mysecretkey --file=data.txt --out=/home/user/
+    fcryptx -e --algorithm=AES-128 --key=mysecretkey --file=data.txt --out=/home/user/
   Decrypt with custom output:
-    fcryptx --d --algorithm=AES-128 --key=mysecretkey --file=data.enc --out=/home/user/
+    fcryptx -d --algorithm=AES-128 --key=mysecretkey --file=data.enc --out=/home/user/
 """
         print(HELP)
 
@@ -64,7 +64,7 @@ Examples:
         arg = self.args
 
 
-        allowed_options = {'--e', '--d', '--algorithm', '--key', '--file', '--out','--help','-h'}
+        allowed_options = {'-e', '-d', '--algorithm', '--key', '--file', '--out','--help','-h'}
 
         for raw in sys.argv[1:]:
             option = raw.split('=')[0]
@@ -96,8 +96,8 @@ Examples:
 
         bit_length = self._parse_algorithm(algorithm)
 
-        if arg.hasOption('--e') and arg.hasOption('--d'):
-            raise ValueError("Cannot use --e and --d together")
+        if arg.hasOption('-e') and arg.hasOption('-d'):
+            raise ValueError("Cannot use -e and -d together")
 
         if (arg.hasOption('--e')):
             # encryption
@@ -119,7 +119,7 @@ Examples:
 
             with open(output_file,'wb') as fp:
                 fp.write(encrypted_data)
-        elif(arg.hasOption('--d')):
+        elif(arg.hasOption('-d')):
             # decryption
             data = None
             with open(file, 'r') as fp:
@@ -139,7 +139,7 @@ Examples:
             with open(output_file,'wb') as fp:
                 fp.write(decrypted_data)
         else:
-            raise ValueError("Specify --e for encryption or --d for decryption")
+            raise ValueError("Specify -e for encryption or -d for decryption")
         
 
     def _parse_algorithm(self,algorithm):
