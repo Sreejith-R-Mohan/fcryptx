@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fcryptx"
-version = "0.0.1"
+version = "0.0.2"
 description = "A lightweight AES encryption and decryption utility that can be used both as a command-line tool and as a Python package."
-authors=[
-    {'name'= 'Sreejith', email="sreejitharee123@gmail.com"}
+authors = [
+    {name = "Sreejith", email = "sreejitharee123@gmail.com"}
 ]
 readme = "README.md"
 requires-python = ">=3.8"
@@ -22,7 +22,7 @@ dependencies = {file = ["requirements.txt"]}
 
 
 [project.scripts]
-fcrypt = "fcryptx.fcryptx:main"
+fcryptx = "fcryptx.fcryptx:main"
 
 [project.urls]
 Repository = "https://github.com/Sreejith-R-Mohan/fcryptx"
