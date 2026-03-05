@@ -18,13 +18,53 @@ class fcryptx:
 
     @staticmethod
     def help():
-        print("Usage: fcryptx [--e|--d] --algorithm=<algorithm> --key=<my_secretkey> --file=<path> [--out=<path>]")
+        HELP = """
+fcryptx - File encryption CLI tool
+
+Usage:
+  fcryptx [--e | --d] --algorithm=AES-<128|192|256> --key=<secret_key> --file=<path> [--out=<path>]
+
+Description:
+  Encrypt or decrypt files using the AES encryption algorithm.
+
+Options:
+  --e                         Encrypt the input file
+  --d                         Decrypt the input file
+
+  --algorithm=AES-<size>      Encryption algorithm
+                              Supported values:
+                                AES-128
+                                AES-192
+                                AES-256
+
+  --key=<secret_key>          Secret key used for encryption or decryption
+
+  --file=<path>               Path to the input file
+
+  --out=<path>                Output file path (optional)
+                              Default: generated automatically
+
+  -h, --help                  Show this help message and exit
+
+Examples:
+  Encrypt a file:
+    fcryptx --e --algorithm=AES-256 --key=mysecretkey --file=data.txt
+
+  Decrypt a file:
+    fcryptx --d --algorithm=AES-256 --key=mysecretkey --file=data.enc
+
+  Encrypt with custom output:
+    fcryptx --e --algorithm=AES-128 --key=mysecretkey --file=data.txt --out=/home/user/
+  Decrypt with custom output:
+    fcryptx --d --algorithm=AES-128 --key=mysecretkey --file=data.enc --out=/home/user/
+"""
+        print(HELP)
 
     def run(self):
         arg = self.args
 
 
-        allowed_options = {'--e', '--d', '--algorithm', '--key', '--file', '--out'}
+        allowed_options = {'--e', '--d', '--algorithm', '--key', '--file', '--out','--help','-h'}
 
         for raw in sys.argv[1:]:
             option = raw.split('=')[0]
@@ -118,7 +158,11 @@ class fcryptx:
 
 def main():
     try:
+        if len(sys.argv)==1 or "--help" in sys.argv or "-h" in sys.argv:
+            fcryptx.help()
+            sys.exit(1)
         if len(sys.argv) <= 3:
+            print("Oops:< Missing required arguments\n")
             fcryptx.help()
             sys.exit(1)   
 
