@@ -9,7 +9,7 @@ A lightweight AES encryption and decryption utility that can be used both as a c
 
 ## To install
 ```
-pip install fcrypt
+pip install fcryptx
 ```
 
 
