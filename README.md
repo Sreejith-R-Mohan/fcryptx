@@ -23,15 +23,15 @@ pip install fcryptx
 # Command Line Usage
 
 ```
-fcryptx [--e | --d] --algorithm=AES-<128|192|256> --key=<secret_key> --file=<path> [--out=<path>]
+fcryptx [-e | -d] --algorithm=AES-<128|192|256> --key=<secret_key> --file=<path> [--out=<path>]
 ```
 
 ## Options
 
 | Option         | Description                               |
 | -------------- | ----------------------------------------- |
-| `--e`          | Encrypt file                              |
-| `--d`          | Decrypt file                              |
+| `-e`          | Encrypt file                              |
+| `-d`          | Decrypt file                              |
 | `--algorithm`  | AES algorithm (AES-128, AES-192, AES-256) |
 | `--key`        | Secret key for encryption/decryption      |
 | `--file`       | Input file path                           |
@@ -45,25 +45,25 @@ fcryptx [--e | --d] --algorithm=AES-<128|192|256> --key=<secret_key> --file=<pat
 ### Encrypt a file
 
 ```bash
-fcryptx --e --algorithm=AES-256 --key=mysecretkey --file=data.txt
+fcryptx -e --algorithm=AES-256 --key=mysecretkey --file=data.txt
 ```
 
 ### Decrypt a file
 
 ```bash
-fcryptx --d --algorithm=AES-256 --key=mysecretkey --file=data.enc
+fcryptx -d --algorithm=AES-256 --key=mysecretkey --file=data.txt.enc
 ```
 
 ### Encrypt with custom output directory
 
 ```bash
-fcryptx --e --algorithm=AES-128 --key=mysecretkey --file=data.txt --out=/home/user/
+fcryptx -e --algorithm=AES-128 --key=mysecretkey --file=data.txt --out=/home/user/
 ```
 
 ### Decrypt with custom output directory
 
 ```bash
-fcryptx --d --algorithm=AES-128 --key=mysecretkey --file=data.enc --out=/home/user/
+fcryptx -d --algorithm=AES-128 --key=mysecretkey --file=data.txt.enc --out=/home/user/
 ```
 
 ---
