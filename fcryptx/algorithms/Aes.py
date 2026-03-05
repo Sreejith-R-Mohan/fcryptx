@@ -29,10 +29,9 @@ class Aes:
         key = self.convert_key_bits(salt, bit_len)
 
         aesgcm = AESGCM(key)
-        
-        data = fdata.encode()
+    
         # We are embedding salt + nonce in the string, so that it can be split during decryption
-        return salt+nonce+aesgcm.encrypt(nonce,data, None)
+        return salt+nonce+aesgcm.encrypt(nonce,fdata, None)
     
 
 

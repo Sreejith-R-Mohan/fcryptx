@@ -102,7 +102,7 @@ Examples:
         if (arg.hasOption('-e')):
             # encryption
             data = None
-            with open(file, 'r') as fp:
+            with open(file, 'rb') as fp:
                 data = fp.read()
 
             aes = Aes(secret_key)
@@ -122,7 +122,7 @@ Examples:
         elif(arg.hasOption('-d')):
             # decryption
             data = None
-            with open(file, 'r') as fp:
+            with open(file, 'rb') as fp:
                 data = fp.read()
             aes = Aes(secret_key)
             decrypted_data = aes.decrypt(data,bit_length)

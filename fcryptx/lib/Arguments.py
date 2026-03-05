@@ -6,7 +6,7 @@ class Arguments:
         self.args = args
 
         for arg in args:
-            if '-' in arg:
+            if arg.startswith('-'):
                 if '=' in arg:
                     split_options = arg.split("=")
                     self.optionValues[split_options[0]]=split_options[1]
