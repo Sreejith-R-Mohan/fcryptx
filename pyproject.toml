@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fcryptx"
-version = "0.1.8"
+version = "0.1.3"
 description = "A lightweight AES encryption and decryption utility that can be used both as a command-line tool and as a Python package."
 authors = [
     {name = "Sreejith", email = "sreejitharee123@gmail.com"}
