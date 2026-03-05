@@ -117,7 +117,7 @@ Examples:
             output_file = output_path / (file.name + '.enc')
 
 
-            with open(output_file,'w',encoding='utf-8') as fp:
+            with open(output_file,'wb') as fp:
                 fp.write(encrypted_data)
             print(f"Encrypted file written to: {output_file}")
         elif(arg.hasOption('-d')):
