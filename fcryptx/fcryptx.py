@@ -114,11 +114,12 @@ Examples:
             output_path.mkdir(parents=True, exist_ok=True)
 
             # Create full output file path properly
-            output_file = output_path / (file.stem + '.enc')
+            output_file = output_path / (file.name + '.enc')
 
 
-            with open(output_file,'wb') as fp:
+            with open(output_file,'w',encoding='utf-8') as fp:
                 fp.write(encrypted_data)
+            print(f"Encrypted file written to: {output_file}")
         elif(arg.hasOption('-d')):
             # decryption
             data = None
@@ -133,11 +134,11 @@ Examples:
             output_path.mkdir(parents=True, exist_ok=True)
 
             # Create full output file path properly
-            output_file = output_path / (file.stem + '.txt')
-
+            output_file = output_path / file.stem
 
             with open(output_file,'wb') as fp:
                 fp.write(decrypted_data)
+            print(f"Decrypted file written to: {output_file}")
         else:
             raise ValueError("Specify -e for encryption or -d for decryption")
         
